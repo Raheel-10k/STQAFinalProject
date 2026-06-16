@@ -1,0 +1,43 @@
+/* ── Auth Page Layout ───────────────────────────────────────────── */
+.auth-page {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+.auth-card {
+  width: 100%; max-width: 400px; padding: 40px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  font-size: 1.75rem; font-weight: 700;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.auth-card p { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 28px; }
+
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+
+.auth-form .input { padding: 12px 16px; }
+
+.auth-form .btn { margin-top: 6px; padding: 12px; font-size: 0.95rem; }
+
+.auth-toggle {
+  margin-top: 20px; font-size: 0.8rem; color: var(--text-muted);
+}
+.auth-toggle span {
+  color: var(--accent); cursor: pointer; font-weight: 600;
+}
+.auth-toggle span:hover { text-decoration: underline; }
+
+.auth-error {
+  background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-sm); padding: 10px; color: var(--danger);
+  font-size: 0.8rem;
+}

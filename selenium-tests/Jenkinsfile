@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('* * * * *')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Selenium TestNG Tests') {
+            steps {
+                dir('selenium-tests') {
+                    // Ensure the tests run in headless mode for the CI/CD server
+                    sh 'sed -i.bak "s|// opts.addArguments(\\"--headless=new\\");|opts.addArguments(\\"--headless=new\\");|g" src/test/java/com/chatapp/tests/ChatAppTest.java'
+                    
+                    // Run the maven build and test
+                    sh 'mvn clean test'
+                }
+            }
+            post {
+                always {
+                    // Publishes the TestNG XML Results to the Jenkins TestNG Reports Analyzer Dashboard
+                    step([$class: 'Publisher', reportFilenamePattern: 'selenium-tests/target/surefire-reports/testng-results.xml'])
+                }
+            }
+        }
+    }
+}

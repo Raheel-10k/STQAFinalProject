@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('* * * * *')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Cypress E2E Tests') {
+            steps {
+                dir('cypress-tests') {
+                    // Install dependencies and run tests using Chrome browser
+                    sh 'npm install'
+                    sh 'npm run cypress:run'
+                }
+            }
+            post {
+                always {
+                    // Archive any screenshots (on failure) or videos (if enabled)
+                    archiveArtifacts artifacts: 'cypress-tests/cypress/screenshots/**/*.png, cypress-tests/cypress/videos/**/*.mp4', allowEmptyArchive: true
+                }
+            }
+        }
+    }
+}

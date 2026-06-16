@@ -1,0 +1,28 @@
+/* ── Profile Sidebar / Modal ───────────────────────────────────── */
+.profile-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.profile-card {
+  width: 100%; max-width: 400px; padding: 32px;
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.profile-card .avatar-lg {
+  width: 80px; height: 80px; font-size: 2rem;
+  margin: 0 auto 20px;
+}
+
+.profile-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.profile-card .email { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px; }
+
+.profile-form { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.profile-form label { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+.profile-form .input { margin-top: 4px; }
+
+.profile-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }

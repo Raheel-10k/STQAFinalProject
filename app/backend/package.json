@@ -1,0 +1,18 @@
+{
+  "name": "chatapp-backend",
+  "version": "1.0.0",
+  "description": "Real-time chat app backend with Express, MongoDB, and Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "mongodb-memory-server": "^9.1.6",
+    "mongoose": "^8.1.1",
+    "socket.io": "^4.7.4"
+  }
+}

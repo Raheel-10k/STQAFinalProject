@@ -1,0 +1,12 @@
+{
+  "name": "chatapp-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress E2E tests for the ChatApp",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run --browser chrome"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.4"
+  }
+}
